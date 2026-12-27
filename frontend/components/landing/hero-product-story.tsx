@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type KeyboardEvent } from "react"
+import { useRef, useState, type KeyboardEvent } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
@@ -60,9 +60,16 @@ export function HeroProductStory({
 }: HeroProductStoryProps) {
   const t = useTranslations("landing.story")
   const [loadedStages, setLoadedStages] = useState<Partial<Record<LandingStageId, boolean>>>({})
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
 
   const markLoaded = (stage: LandingStageId) => {
     setLoadedStages((prev) => (prev[stage] ? prev : { ...prev, [stage]: true }))
+  }
+
+  const selectStageAtIndex = (index: number) => {
+    const stage = LANDING_STAGES[index]
+    onSelectStage(stage)
+    tabRefs.current[index]?.focus()
   }
 
   const handleTabKeyDown = (
@@ -71,18 +78,16 @@ export function HeroProductStory({
   ) => {
     if (event.key === "ArrowRight") {
       event.preventDefault()
-      onSelectStage(LANDING_STAGES[(index + 1) % LANDING_STAGES.length])
+      selectStageAtIndex((index + 1) % LANDING_STAGES.length)
     } else if (event.key === "ArrowLeft") {
       event.preventDefault()
-      onSelectStage(
-        LANDING_STAGES[(index - 1 + LANDING_STAGES.length) % LANDING_STAGES.length]
-      )
+      selectStageAtIndex((index - 1 + LANDING_STAGES.length) % LANDING_STAGES.length)
     } else if (event.key === "Home") {
       event.preventDefault()
-      onSelectStage(LANDING_STAGES[0])
+      selectStageAtIndex(0)
     } else if (event.key === "End") {
       event.preventDefault()
-      onSelectStage(LANDING_STAGES[LANDING_STAGES.length - 1])
+      selectStageAtIndex(LANDING_STAGES.length - 1)
     }
   }
 
@@ -168,6 +173,9 @@ export function HeroProductStory({
                 return (
                   <button
                     key={stage}
+                    ref={(element) => {
+                      tabRefs.current[index] = element
+                    }}
                     type="button"
                     role="tab"
                     id={`landing-tab-${stage}`}
