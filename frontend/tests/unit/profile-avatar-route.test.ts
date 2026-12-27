@@ -51,6 +51,16 @@ function jsonRequest(body: unknown, method = "PATCH") {
   })
 }
 
+function avatarUploadRequest() {
+  const formData = new FormData()
+  const file = new Blob(["webp"], { type: "image/webp" })
+  formData.set("file", file, "avatar.webp")
+  return new Request("http://localhost/api/profile/avatar", {
+    method: "POST",
+    body: formData,
+  })
+}
+
 async function payload(response: Response) {
   return response.json() as Promise<{
     success: boolean
@@ -112,17 +122,9 @@ describe("profile avatar route", () => {
 
   it("writes a validated upload before updating the profile and cleans old versions", async () => {
     authenticated()
-    const formData = new FormData()
-    const file = new File(["webp"], "avatar.webp", { type: "image/webp" })
-    formData.set("file", file)
 
     const { POST } = await import("@/app/api/profile/avatar/route")
-    const response = await POST(
-      new Request("http://localhost/api/profile/avatar", {
-        method: "POST",
-        body: formData,
-      }),
-    )
+    const response = await POST(avatarUploadRequest())
 
     expect(response.status).toBe(200)
     expect(validateAvatarUploadMock).toHaveBeenCalledWith(
@@ -145,16 +147,9 @@ describe("profile avatar route", () => {
   it("removes a newly written upload when the profile update fails", async () => {
     authenticated()
     updateUserMock.mockRejectedValueOnce(new Error("database unavailable"))
-    const formData = new FormData()
-    formData.set("file", new File(["webp"], "avatar.webp", { type: "image/webp" }))
 
     const { POST } = await import("@/app/api/profile/avatar/route")
-    const response = await POST(
-      new Request("http://localhost/api/profile/avatar", {
-        method: "POST",
-        body: formData,
-      }),
-    )
+    const response = await POST(avatarUploadRequest())
 
     expect(response.status).toBe(500)
     expect(deleteAvatarVersionMock).toHaveBeenCalledWith("viewer-1", "123456789")
