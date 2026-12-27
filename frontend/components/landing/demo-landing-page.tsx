@@ -1,11 +1,16 @@
+"use client"
+
+import { useState } from "react"
 import { Inter } from "next/font/google"
 
-import { AnnouncementBar } from "@/components/landing/announcement-bar"
 import { CapabilityIndex } from "@/components/landing/capability-index"
-import { Footer } from "@/components/landing/footer"
 import { FinalCTA } from "@/components/landing/final-cta"
-import { HardwareSection } from "@/components/landing/hardware-section"
-import { HeroProductStory } from "@/components/landing/hero-product-story"
+import { Footer } from "@/components/landing/footer"
+import {
+  HeroProductStory,
+  type LandingStageId,
+} from "@/components/landing/hero-product-story"
+import { InstallSection } from "@/components/landing/install-section"
 import { Navigation } from "@/components/landing/navigation"
 import { SecuritySection } from "@/components/landing/security-section"
 
@@ -15,19 +20,43 @@ const landingFont = Inter({
 })
 
 export function DemoLandingPage() {
+  const [activeStage, setActiveStage] = useState<LandingStageId>("agent")
+
+  const handleSelectTarget = (target: LandingStageId | "install") => {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    const behavior: ScrollBehavior = prefersReducedMotion ? "auto" : "smooth"
+
+    if (target === "install") {
+      document.getElementById("install")?.scrollIntoView({ behavior })
+      return
+    }
+
+    setActiveStage(target)
+    document.getElementById("product")?.scrollIntoView({ behavior })
+  }
+
   return (
-    <main
+    <div
       data-testid="demo-landing-page"
       className={`${landingFont.className} min-h-dvh bg-background text-foreground`}
     >
-      <AnnouncementBar />
       <Navigation />
-      <HeroProductStory />
-      <CapabilityIndex />
-      <HardwareSection />
-      <SecuritySection />
-      <FinalCTA />
+      <main id="main-content">
+        <HeroProductStory
+          activeStage={activeStage}
+          onSelectStage={setActiveStage}
+        />
+        <CapabilityIndex
+          activeStage={activeStage}
+          onSelectTarget={handleSelectTarget}
+        />
+        <InstallSection />
+        <SecuritySection />
+        <FinalCTA />
+      </main>
       <Footer />
-    </main>
+    </div>
   )
 }

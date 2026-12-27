@@ -34,20 +34,21 @@ try {
         clientWidth: document.documentElement.clientWidth,
         scrollWidth: document.documentElement.scrollWidth,
         heading: document.querySelector("h1")?.textContent?.replace(/\s+/g, " ").trim(),
-        staticStages: document.querySelectorAll(".landing-static-story article").length,
+        stageTabs: document.querySelectorAll('[data-testid="landing-product-showcase"] [role="tab"]').length,
       }))
 
       if (metrics.scrollWidth > metrics.clientWidth) {
         failures.push(`${locale} ${viewport.width}px overflows by ${metrics.scrollWidth - metrics.clientWidth}px`)
       }
-      const expectedHeading = locale === "zh-CN"
-        ? "用自然语言分析生物信息学"
-        : "Bioinformatics in plain language."
+      const expectedHeading =
+        locale === "zh-CN"
+          ? "用自然语言分析你的生物信息学流程"
+          : "Bioinformatics in plain language."
       if (metrics.heading !== expectedHeading) {
         failures.push(`${locale} ${viewport.width}px has the wrong hero heading: ${metrics.heading}`)
       }
-      if (viewport.width < 900 && metrics.staticStages !== 4) {
-        failures.push(`${locale} ${viewport.width}px does not expose all four static product stages`)
+      if (metrics.stageTabs !== 4) {
+        failures.push(`${locale} ${viewport.width}px expected 4 interactive product tabs, found ${metrics.stageTabs}`)
       }
       if (consoleErrors.length) {
         failures.push(`${locale} ${viewport.width}px console errors: ${consoleErrors.join(" | ")}`)
@@ -61,11 +62,10 @@ try {
   const page = await context.newPage()
   await page.goto(baseURL, { waitUntil: "domcontentloaded" })
   await page.waitForTimeout(600)
-  await page.evaluate(() => window.scrollTo({ top: 1050, behavior: "instant" }))
-  await page.waitForTimeout(350)
-  const productFrame = await page.locator(".landing-product-frame").boundingBox()
-  if (!productFrame || productFrame.width < 1200 || productFrame.y > 260) {
-    failures.push("desktop product frame did not expand into the pinned product stage")
+  const workflowsTab = page.locator("#landing-tab-workflows")
+  await workflowsTab.click()
+  if ((await workflowsTab.getAttribute("aria-selected")) !== "true") {
+    failures.push("clicking the Workflows tab did not activate the workflows product stage")
   }
   await context.close()
 

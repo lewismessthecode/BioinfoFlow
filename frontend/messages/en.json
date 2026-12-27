@@ -1494,187 +1494,137 @@
     "morePreferences": "More preferences"
   },
   "landing": {
-    "announcement": {
-      "text": "Bioinfoflow v0.1 preview is live",
-      "dismiss": "Dismiss announcement"
-    },
     "nav": {
       "product": "Product",
       "workflows": "Workflows",
-      "features": "Features",
-      "security": "Security",
+      "install": "Install",
       "docs": "Docs",
       "signIn": "Sign in",
-      "startFree": "Start for free",
+      "openDemo": "Open demo",
       "theme": "Theme",
       "language": "Language",
       "dark": "Dark",
       "light": "Light",
       "toggleMenu": "Toggle menu",
       "toggleTheme": "Toggle theme",
-      "selectLanguage": "Select language",
-      "github": "GitHub"
+      "selectLanguage": "Select language"
     },
     "story": {
-      "eyebrow": "A local Agent for bioinformatics",
-      "title": "Bioinfoflow",
-      "titleSuffix": "Bioinformatics in plain language.",
-      "description": "Describe the goal. The Agent prepares the workflow and parameters, ready for your approval.",
-      "primaryAction": "Start with the Agent",
-      "secondaryAction": "See how it runs",
-      "reassurance": "You approve each run. Data stays in your environment.",
+      "title": "Bioinformatics in plain language.",
+      "description": "Describe the analysis goal. The Agent prepares Nextflow or WDL workflows and runs them on your own machine or SSH server.",
+      "primaryAction": "Open demo",
+      "secondaryAction": "Install locally",
+      "stageListLabel": "Product workspace views",
       "stages": {
         "dashboard": {
           "label": "Dashboard",
-          "description": "See system readiness, active work, and recent runs before committing compute.",
-          "alt": "Bioinfoflow dashboard showing system readiness and recent workflow activity"
+          "summary": "System readiness, Docker and GPU status, and recent runs.",
+          "alt": "Bioinfoflow dashboard showing system readiness, container status, and recent runs"
         },
         "agent": {
           "label": "Agent",
-          "description": "Describe the biological objective in plain language and turn it into an inspectable execution plan.",
+          "summary": "Turn plain-language goals into inspectable workflow plans.",
           "alt": "Bioinfoflow agent workspace preparing a bioinformatics workflow plan"
         },
         "workflows": {
           "label": "Workflows",
-          "description": "Select validated nf-core pipelines or register local WDL and Nextflow workflows with their configuration visible.",
-          "alt": "Bioinfoflow workflow registry with validated and local pipelines"
+          "summary": "Register nf-core, Nextflow, and WDL pipelines with versions.",
+          "alt": "Bioinfoflow workflow registry with nf-core, Nextflow, and WDL pipelines"
         },
         "runs": {
           "label": "Runs",
-          "description": "Follow status, logs, artifacts, and recovery history from one durable run record.",
-          "alt": "Bioinfoflow runs view showing workflow status and execution history"
+          "summary": "Track queues, DAG tasks, logs, outputs, and retries.",
+          "alt": "Bioinfoflow runs monitor showing execution status, logs, and outputs"
         }
       }
     },
     "capabilities": {
-      "eyebrow": "From goal to result",
-      "title": "Bring the analysis goal. Let the Agent handle the rest.",
-      "description": "Bioinfoflow connects the workflow, run, and result. You stay in the loop to inspect and approve.",
+      "title": "One control plane from prompt to output",
+      "description": "Projects, workflow versions, compute targets, and run logs stay connected inside one workspace.",
       "describe": {
-        "title": "Describe what you need",
-        "description": "Tell the Agent the analysis goal, where the data lives, and any constraints.",
-        "surface": "Agent",
-        "proof": "Goals and constraints stay with the analysis"
+        "title": "Agent workspace",
+        "description": "Inspect project files, resolve inputs, and draft a workflow run plan before execution.",
+        "surface": "Agent"
       },
       "select": {
-        "title": "Find the right workflow",
-        "description": "Choose from nf-core, Nextflow, and WDL workflows, then confirm versions and parameters.",
-        "surface": "Workflows",
-        "proof": "Inspect versions and parameters before a run"
+        "title": "Workflow registry",
+        "description": "Use nf-core pipelines or register local Nextflow and WDL repositories with pinned versions.",
+        "surface": "Workflows"
       },
       "execute": {
-        "title": "Keep data where it is",
-        "description": "Run on a workstation, server, or connected compute environment without uploading data first.",
-        "surface": "Runtime",
-        "proof": "Connect local, server, and remote compute"
+        "title": "Local and SSH compute",
+        "description": "Run containers on your workstation or inspect remote servers over SSH without uploading data.",
+        "surface": "Install"
       },
       "recover": {
-        "title": "Trace what went wrong",
-        "description": "Status, logs, and task history remain available so you can diagnose and continue.",
-        "surface": "Runs",
-        "proof": "Logs and task state persist beyond the session"
+        "title": "Durable run records",
+        "description": "Inspect task logs, DAG progress, retries, and resume checkpoints after any failure.",
+        "surface": "Runs"
       },
       "preserve": {
-        "title": "Reproduce every result",
-        "description": "Parameters, versions, outputs, and files stay connected to the analysis record.",
-        "surface": "Workspace",
-        "proof": "Results remain traceable to versions and parameters"
+        "title": "Readiness overview",
+        "description": "Check Docker, GPU availability, scheduler activity, and recent outputs from one screen.",
+        "surface": "Dashboard"
       }
     },
-    "hardware": {
-      "badge": "Local check",
-      "title": "Can this computer run WGS?",
-      "subtitle": "Check whether its GPU, memory, and storage meet local analysis requirements.",
-      "gpu": {
-        "title": "GPU",
-        "spec": "RTX 4090",
-        "description": "NVIDIA GPU with 16GB+ VRAM"
+    "install": {
+      "title": "Run on your own hardware",
+      "description": "Requires macOS or Linux with Docker Engine or Docker Desktop (Compose 2.24+). Add an AI provider key only when using the Agent.",
+      "tabs": {
+        "installer": "Local installer",
+        "compose": "Docker Compose"
       },
-      "ram": {
-        "title": "Memory",
-        "spec": "64GB+",
-        "description": "System RAM for genome data"
-      },
-      "storage": {
-        "title": "Storage",
-        "spec": "500GB+ SSD",
-        "description": "Fast storage for temp files"
-      },
-      "checkButton": "Check Your Hardware",
-      "checking": "Checking...",
-      "detected": "Detected GPU",
-      "diagnostic": {
-        "title": "Local configuration",
-        "status": "Not checked",
-        "note": "Only local hardware details are read. No research data is uploaded."
-      },
-      "status": {
-        "ready": "Meets WGS requirements",
-        "partial": "May work with limitations",
-        "notCompatible": "NVIDIA GPU required",
-        "noGpu": "No GPU detected",
-        "cannotDetect": "Check your NVIDIA GPU manually"
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyLabel": "Copy install command",
+      "afterInstall": "Then open localhost:3000 and connect a model in Settings.",
+      "specs": {
+        "engines": {
+          "label": "Engines",
+          "value": "Nextflow, nf-core, and MiniWDL executed inside Docker containers."
+        },
+        "storage": {
+          "label": "Data path",
+          "value": "Identity-mounted BIOINFOFLOW_HOME on local storage with no cloud upload."
+        },
+        "compute": {
+          "label": "Remote & GPU",
+          "value": "Saved SSH profiles for remote hosts and optional NVIDIA GPU runtime for Parabricks WGS."
+        }
       }
     },
     "security": {
-      "badge": "Data and permissions",
-      "title": "Keep data in your environment",
-      "subtitle": "Run on your computer or server. You decide where data lives.",
-      "boundaryLabel": "Run boundary",
-      "boundaryStatus": "You stay in control",
+      "title": "Operational boundaries",
+      "description": "Built for local workstations and self-hosted lab servers where data ownership matters.",
       "dataControl": {
-        "title": "No upload required",
-        "description": "Read from local directories or connected compute environments without sending data to a hosted cloud first.",
-        "proof": "Data locations do not change automatically"
+        "title": "Data stays in place",
+        "description": "Reads directly from local directories or mounted project paths without uploading datasets to a hosted cloud."
       },
       "approval": {
-        "title": "You approve each run",
-        "description": "The Agent shows the plan, parameters, and run location before anything starts.",
-        "proof": "Runs start only after confirmation"
+        "title": "Explicit run approval",
+        "description": "The Agent presents the workflow, parameters, and target path before any run starts."
       },
       "traceability": {
-        "title": "Every step stays recorded",
-        "description": "Status, parameters, logs, and result locations remain available for review or recovery.",
-        "proof": "Run records stay connected to results"
+        "title": "Reproducible records",
+        "description": "Workflow versions, parameters, logs, and output paths stay linked to each run."
       }
     },
     "cta": {
-      "eyebrow": "Start with an analysis goal",
-      "title": "State the goal. The Agent takes it from there.",
-      "subtitle": "Review the workflow, parameters, and run location before anything starts.",
-      "getStarted": "Start an analysis",
-      "contactUs": "Contact us"
+      "title": "Try the workspace or install it locally.",
+      "subtitle": "Explore the interactive demo in your browser, or start a local instance with one command.",
+      "openDemo": "Open demo",
+      "readDocs": "Read docs"
     },
     "footer": {
-      "tagline": "Run locally. Work with an Agent. Reproduce the result.",
-      "copyright": "© {year} Bioinfoflow. All rights reserved.",
-      "bottomTagline": "Local-first bioinformatics workflows",
-      "product": {
-        "title": "Product",
-        "agent": "Agent",
+      "tagline": "Local control plane for Nextflow and WDL workflows.",
+      "copyright": "© {year} Bioinfoflow",
+      "links": {
+        "product": "Product",
         "workflows": "Workflows",
-        "runs": "Runs",
-        "images": "Images",
-        "changelog": "Changelog"
-      },
-      "resources": {
-        "title": "Resources",
-        "documentation": "Documentation",
-        "apiReference": "API Reference",
-        "tutorials": "Tutorials",
-        "blog": "Blog"
-      },
-      "company": {
-        "title": "Company",
-        "about": "About",
-        "careers": "Careers",
-        "contact": "Contact"
-      },
-      "legal": {
-        "title": "Legal",
-        "privacy": "Privacy",
-        "terms": "Terms",
-        "security": "Security"
+        "install": "Install",
+        "boundaries": "Boundaries",
+        "docs": "Docs",
+        "license": "MIT License"
       }
     }
   },

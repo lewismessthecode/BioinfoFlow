@@ -1,63 +1,84 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowUpRight, Github } from "@/lib/icons"
+import { Github } from "@/lib/icons"
 import { Logo } from "@/components/bioinfoflow/logo"
 import { useTranslations } from "next-intl"
 
+const GITHUB_URL = "https://github.com/lewismessthecode/BioinfoFlow"
+const DOCS_URL = "https://github.com/lewismessthecode/BioinfoFlow/blob/main/docs/README.md"
+const DISCORD_URL = "https://discord.gg/bBZB8bFnHB"
+const LICENSE_URL = "https://github.com/lewismessthecode/BioinfoFlow/blob/main/LICENSE"
+
 export function Footer() {
   const t = useTranslations("landing.footer")
-  const primaryLinks = [
-    { label: t("product.agent"), href: "#product" },
-    { label: t("product.workflows"), href: "#features" },
-    { label: t("legal.security"), href: "#security" },
-    { label: t("resources.documentation"), href: "#" },
+
+  const internalLinks = [
+    { label: t("links.product"), href: "#product" },
+    { label: t("links.workflows"), href: "#capabilities" },
+    { label: t("links.install"), href: "#install" },
+    { label: t("links.boundaries"), href: "#security" },
   ]
 
   return (
-    <footer className="landing-footer-shell bg-[var(--landing-cta-bg)] px-5 pb-8 text-[var(--landing-cta-fg)] md:px-8 md:pb-10">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+    <footer className="border-t border-border bg-background">
+      <div className="mx-auto max-w-[1200px] px-5 py-10 md:px-8">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <Link href="/" className="inline-flex items-center gap-3">
-              <Logo size={30} className="text-[var(--landing-cta-fg)]" />
-              <span className="text-sm font-semibold tracking-tight">Bioinfoflow</span>
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <Logo size={22} className="text-foreground" />
+              <span className="text-sm font-semibold tracking-[-0.02em] text-foreground">
+                Bioinfoflow
+              </span>
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-6 opacity-55">
-              {t("tagline")}
-            </p>
+            <p className="mt-2 text-xs text-muted-foreground">{t("tagline")}</p>
           </div>
 
-          <nav className="flex flex-wrap gap-x-8 gap-y-4 lg:justify-self-end">
-            {primaryLinks.map((link) => (
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {internalLinks.map((link) => (
               <Link
-                key={link.label}
+                key={link.href}
                 href={link.href}
-                className="group inline-flex items-center gap-2 whitespace-nowrap text-sm opacity-55 transition-opacity hover:opacity-100"
+                className="text-xs text-muted-foreground transition-colors hover:text-foreground"
               >
                 {link.label}
-                <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             ))}
+            <a
+              href={DOCS_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {t("links.docs")}
+            </a>
           </nav>
         </div>
 
-        <div className="mt-16 overflow-hidden border-y border-white/10 py-4" aria-hidden="true">
-          <p className="text-[clamp(3.5rem,10.5vw,9rem)] font-medium leading-none tracking-[-0.075em] opacity-[0.08]">
-            Bioinfoflow
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-5 pt-6 text-xs opacity-45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>{t("copyright", { year: new Date().getFullYear() })}</p>
-          <div className="flex items-center gap-6">
-            <Link href="#" className="transition-opacity hover:opacity-100">{t("legal.privacy")}</Link>
-            <Link href="#" className="transition-opacity hover:opacity-100">{t("legal.terms")}</Link>
+          <div className="flex flex-wrap items-center gap-5">
             <a
-              href="https://github.com/lewismessthecode/BioinfoFlow"
+              href={DISCORD_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 transition-opacity hover:opacity-100"
+              className="transition-colors hover:text-foreground"
+            >
+              Discord
+            </a>
+            <a
+              href={LICENSE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-foreground"
+            >
+              {t("links.license")}
+            </a>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
             >
               <Github className="size-3.5" />
               GitHub

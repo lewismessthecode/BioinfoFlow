@@ -1,123 +1,99 @@
 "use client"
 
-import { useRef } from "react"
+import type { KeyboardEvent } from "react"
 import { useTranslations } from "next-intl"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { useGSAP } from "@gsap/react"
-import { ArrowUpRight, Check } from "@/lib/icons"
+import { ChevronRight } from "@/lib/icons"
+import type { LandingStageId } from "@/components/landing/hero-product-story"
+import { cn } from "@/lib/utils"
 
-const capabilities = ["describe", "select", "execute", "recover", "preserve"] as const
+type CapabilityTarget = LandingStageId | "install"
 
-export function CapabilityIndex() {
+const CAPABILITY_ITEMS: ReadonlyArray<{
+  key: "describe" | "select" | "execute" | "recover" | "preserve"
+  target: CapabilityTarget
+}> = [
+  { key: "describe", target: "agent" },
+  { key: "select", target: "workflows" },
+  { key: "execute", target: "install" },
+  { key: "recover", target: "runs" },
+  { key: "preserve", target: "dashboard" },
+]
+
+interface CapabilityIndexProps {
+  activeStage: LandingStageId
+  onSelectTarget: (target: CapabilityTarget) => void
+}
+
+export function CapabilityIndex({
+  activeStage,
+  onSelectTarget,
+}: CapabilityIndexProps) {
   const t = useTranslations("landing.capabilities")
-  const root = useRef<HTMLElement>(null)
 
-  useGSAP(
-    () => {
-      gsap.registerPlugin(ScrollTrigger)
-      const mm = gsap.matchMedia()
+  const handleActivate = (target: CapabilityTarget) => {
+    const selection = window.getSelection?.()?.toString().trim()
+    if (selection) return
+    onSelectTarget(target)
+  }
 
-      mm.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
-        const rows = gsap.utils.toArray<HTMLElement>(".landing-capability-row")
-
-        gsap.fromTo(
-          rows,
-          { autoAlpha: 0.28, y: 28 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            stagger: 0.12,
-            ease: "none",
-            scrollTrigger: {
-              trigger: root.current,
-              start: "top 72%",
-              end: "bottom 62%",
-              scrub: 0.65,
-            },
-          }
-        )
-
-        gsap.fromTo(
-          ".landing-capability-progress",
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: root.current,
-              start: "top 70%",
-              end: "bottom 58%",
-              scrub: 0.65,
-            },
-          }
-        )
-
-        return () => ScrollTrigger.getAll().forEach((trigger) => trigger.kill())
-      })
-
-      return () => mm.revert()
-    },
-    { scope: root }
-  )
+  const handleKeyDown = (
+    event: KeyboardEvent<HTMLDivElement>,
+    target: CapabilityTarget
+  ) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault()
+      onSelectTarget(target)
+    }
+  }
 
   return (
-    <section ref={root} id="features" className="landing-capabilities px-5 py-28 md:px-8 md:py-40">
-      <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:gap-24">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <p className="mb-5 text-sm font-medium text-[var(--brand-accent)]">
-            {t("eyebrow")}
-          </p>
-          <h2 className="max-w-xl text-balance text-3xl font-medium tracking-[-0.04em] md:text-5xl">
+    <section
+      id="capabilities"
+      className="border-t border-border bg-background"
+    >
+      <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20">
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <h2 className="text-balance text-2xl font-medium tracking-[-0.03em] text-foreground md:text-4xl">
             {t("title")}
           </h2>
-          <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground">
+          <p className="mt-4 max-w-md text-sm leading-6 text-muted-foreground md:text-base md:leading-7">
             {t("description")}
           </p>
-
-          <div className="mt-12 hidden max-w-md grid-cols-[auto_1fr_auto_1fr_auto_1fr_auto] items-center gap-3 lg:grid" aria-hidden="true">
-            {["Goal", "Workflow", "Run", "Result"].map((label, index) => (
-              <div key={label} className="contents">
-                <span className="flex size-8 items-center justify-center rounded-full border border-border bg-background font-mono text-[0.6rem] text-muted-foreground">
-                  {index + 1}
-                </span>
-                {index < 3 && <span className="h-px bg-border" />}
-              </div>
-            ))}
-          </div>
         </div>
 
-        <div className="relative border-t border-border pl-0 md:pl-8">
-          <span className="absolute bottom-0 left-0 top-0 hidden w-px bg-border md:block" aria-hidden="true">
-            <span className="landing-capability-progress block h-full w-full origin-top bg-[var(--brand-accent)]" />
-          </span>
-
-          {capabilities.map((key, index) => (
-            <article
-              key={key}
-              className="landing-capability-row group grid gap-5 border-b border-border py-8 md:grid-cols-[3.25rem_minmax(0,1fr)] md:py-10"
-            >
-              <span className="font-mono text-xs text-muted-foreground">0{index + 1}</span>
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <h3 className="text-xl font-medium tracking-[-0.02em] md:text-2xl">
+        <div className="divide-y divide-border border-y border-border">
+          {CAPABILITY_ITEMS.map(({ key, target }) => {
+            const isSelected = target === activeStage
+            return (
+              <div
+                key={key}
+                role="button"
+                tabIndex={0}
+                onClick={() => handleActivate(target)}
+                onKeyDown={(event) => handleKeyDown(event, target)}
+                className={cn(
+                  "group flex cursor-pointer items-center justify-between gap-6 px-3 py-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--brand-accent)] sm:px-5 sm:py-6",
+                  isSelected
+                    ? "bg-secondary/50"
+                    : "hover:bg-secondary/45"
+                )}
+              >
+                <div className="min-w-0">
+                  <h3 className="text-base font-medium tracking-[-0.015em] text-foreground md:text-lg">
                     {t(`${key}.title`)}
                   </h3>
-                  <span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                    {t(`${key}.surface`)}
-                    <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </span>
+                  <p className="mt-1.5 max-w-xl text-sm leading-6 text-muted-foreground">
+                    {t(`${key}.description`)}
+                  </p>
                 </div>
-                <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground md:text-base md:leading-7">
-                  {t(`${key}.description`)}
-                </p>
-                <span className="mt-5 inline-flex items-center gap-2 text-xs text-foreground/70">
-                  <Check className="size-3.5 text-[var(--brand-accent)]" />
-                  {t(`${key}.proof`)}
-                </span>
+
+                <div className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
+                  <span className="hidden sm:inline">{t(`${key}.surface`)}</span>
+                  <ChevronRight className="size-4 text-muted-foreground/70 transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
+                </div>
               </div>
-            </article>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

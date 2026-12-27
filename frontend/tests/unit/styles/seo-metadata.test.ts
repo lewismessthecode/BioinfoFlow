@@ -44,11 +44,13 @@ describe("public SEO metadata", () => {
     expect(source).toContain('applicationCategory: "ScienceApplication"')
   })
 
-  it("uses Bioinfoflow as the first landing-page headline in every locale", () => {
+  it("leads with Bioinfoflow in page metadata and defines a landing headline in every locale", () => {
     const enMessages = JSON.parse(readFileSync(resolve(process.cwd(), "messages/en.json"), "utf8"))
     const zhMessages = JSON.parse(readFileSync(resolve(process.cwd(), "messages/zh-CN.json"), "utf8"))
 
-    expect(enMessages.landing.story.title).toBe("Bioinfoflow")
-    expect(zhMessages.landing.story.title).toBe("Bioinfoflow")
+    expect(enMessages.metadata.appTitle).toMatch(/^Bioinfoflow\b/)
+    expect(zhMessages.metadata.appTitle).toMatch(/^Bioinfoflow\b/)
+    expect(enMessages.landing.story.title.length).toBeGreaterThan(0)
+    expect(zhMessages.landing.story.title.length).toBeGreaterThan(0)
   })
 })

@@ -1,243 +1,198 @@
 "use client"
 
+import { useState, type KeyboardEvent } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { useRef } from "react"
 import { useTranslations } from "next-intl"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { useGSAP } from "@gsap/react"
-import { ArrowRight, Check } from "@/lib/icons"
+import { ArrowRight } from "@/lib/icons"
 import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
-const stages = [
-  { id: "dashboard", number: "01" },
-  { id: "agent", number: "02" },
-  { id: "workflows", number: "03" },
-  { id: "runs", number: "04" },
-] as const
+export const LANDING_STAGES = ["dashboard", "agent", "workflows", "runs"] as const
+export type LandingStageId = (typeof LANDING_STAGES)[number]
 
-export function HeroProductStory() {
-  const t = useTranslations("landing.story")
-  const root = useRef<HTMLElement>(null)
-  const stage = useRef<HTMLDivElement>(null)
-  const heroCopy = useRef<HTMLDivElement>(null)
-  const productFrame = useRef<HTMLDivElement>(null)
-  const screenRefs = useRef<Array<HTMLDivElement | null>>([])
-  const copyRefs = useRef<Array<HTMLDivElement | null>>([])
-  const progressRefs = useRef<Array<HTMLSpanElement | null>>([])
+interface HeroProductStoryProps {
+  activeStage: LandingStageId
+  onSelectStage: (stage: LandingStageId) => void
+}
 
-  useGSAP(
-    () => {
-      gsap.registerPlugin(ScrollTrigger)
-      const mm = gsap.matchMedia()
-
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set([heroCopy.current, productFrame.current], { clearProps: "all" })
-      })
-
-      mm.add(
-        "(min-width: 900px) and (prefers-reduced-motion: no-preference)",
-        () => {
-          const screens = screenRefs.current.filter(Boolean)
-          const copies = copyRefs.current.filter(Boolean)
-          const progress = progressRefs.current.filter(Boolean)
-
-          gsap.set(screens.slice(1), { autoAlpha: 0, yPercent: 4, scale: 0.992 })
-          gsap.set(copies.slice(1), { autoAlpha: 0, y: 16 })
-          gsap.set(progress, { scaleX: 0, transformOrigin: "left center" })
-          gsap.set(progress[0], { scaleX: 1 })
-
-          const timeline = gsap.timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: {
-              trigger: root.current,
-              start: "top top",
-              end: "+=440%",
-              scrub: 0.7,
-              pin: stage.current,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-            },
-          })
-
-          timeline
-            .fromTo(
-              productFrame.current,
-              { scale: 0.88, y: 0 },
-              {
-                scale: 1,
-                y: () => -(window.innerHeight * 0.61 - 104),
-                duration: 1.1,
-              },
-              0
-            )
-            .to(heroCopy.current, { autoAlpha: 0, y: -48, duration: 0.55 }, 0.12)
-
-          stages.slice(1).forEach((_, index) => {
-            const previous = index
-            const current = index + 1
-            const position = 1.15 + index * 1.05
-
-            timeline
-              .to(
-                [screens[previous], copies[previous]],
-                { autoAlpha: 0, y: -12, duration: 0.28 },
-                position
-              )
-              .fromTo(
-                screens[current],
-                { autoAlpha: 0, yPercent: 4, scale: 0.992 },
-                { autoAlpha: 1, yPercent: 0, scale: 1, duration: 0.42 },
-                position + 0.12
-              )
-              .fromTo(
-                copies[current],
-                { autoAlpha: 0, y: 16 },
-                { autoAlpha: 1, y: 0, duration: 0.35 },
-                position + 0.18
-              )
-              .to(progress[current], { scaleX: 1, duration: 0.3 }, position + 0.18)
-          })
-
-          return () => timeline.scrollTrigger?.kill()
-        }
-      )
-
-      return () => mm.revert()
-    },
-    { scope: root }
+function WorkspaceCaptureSkeleton() {
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 grid grid-cols-[18%_1fr] bg-background"
+    >
+      <div className="border-r border-border bg-secondary/45 p-3 sm:p-5">
+        <div className="h-3 w-20 rounded bg-border/80" />
+        <div className="mt-6 space-y-2.5">
+          <div className="h-2.5 w-4/5 rounded bg-border/70" />
+          <div className="h-2.5 w-3/5 rounded bg-border/60" />
+          <div className="h-2.5 w-2/3 rounded bg-border/60" />
+          <div className="h-2.5 w-1/2 rounded bg-border/50" />
+        </div>
+      </div>
+      <div className="flex flex-col">
+        <div className="flex h-10 items-center justify-between border-b border-border px-4 sm:px-6">
+          <div className="h-3 w-28 rounded bg-border/70" />
+          <div className="h-3 w-16 rounded bg-border/60" />
+        </div>
+        <div className="flex-1 space-y-4 p-4 sm:p-6">
+          <div className="h-4 w-48 rounded bg-border/70" />
+          <div className="grid grid-cols-3 gap-3">
+            <div className="h-16 rounded-md border border-border bg-secondary/35" />
+            <div className="h-16 rounded-md border border-border bg-secondary/35" />
+            <div className="h-16 rounded-md border border-border bg-secondary/35" />
+          </div>
+          <div className="space-y-2.5 pt-2">
+            <div className="h-9 rounded-md border border-border bg-secondary/25" />
+            <div className="h-9 rounded-md border border-border bg-secondary/25" />
+            <div className="h-9 rounded-md border border-border bg-secondary/25" />
+          </div>
+        </div>
+      </div>
+    </div>
   )
+}
+
+export function HeroProductStory({
+  activeStage,
+  onSelectStage,
+}: HeroProductStoryProps) {
+  const t = useTranslations("landing.story")
+  const [loadedStages, setLoadedStages] = useState<Partial<Record<LandingStageId, boolean>>>({})
+
+  const markLoaded = (stage: LandingStageId) => {
+    setLoadedStages((prev) => (prev[stage] ? prev : { ...prev, [stage]: true }))
+  }
+
+  const handleTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault()
+      onSelectStage(LANDING_STAGES[(index + 1) % LANDING_STAGES.length])
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault()
+      onSelectStage(
+        LANDING_STAGES[(index - 1 + LANDING_STAGES.length) % LANDING_STAGES.length]
+      )
+    } else if (event.key === "Home") {
+      event.preventDefault()
+      onSelectStage(LANDING_STAGES[0])
+    } else if (event.key === "End") {
+      event.preventDefault()
+      onSelectStage(LANDING_STAGES[LANDING_STAGES.length - 1])
+    }
+  }
 
   return (
-    <section ref={root} id="product" className="landing-story-root relative">
-      <div ref={stage} className="landing-story-stage">
-        <div ref={heroCopy} className="landing-hero-copy mx-auto max-w-7xl px-5 text-center">
-          <p className="mb-5 text-[0.68rem] font-medium uppercase tracking-[0.24em] text-[var(--brand-accent)]">
-            {t("eyebrow")}
-          </p>
-          <h1 className="text-balance text-[clamp(2.7rem,5.2vw,5rem)] font-medium leading-[0.98] tracking-[-0.06em]">
-            <span className="block">{t("titleSuffix")}</span>
+    <section id="product" className="bg-background">
+      <div className="mx-auto max-w-[1200px] px-5 pb-16 pt-14 md:px-8 md:pb-24 md:pt-20">
+        <div className="max-w-4xl">
+          <h1 className="text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-foreground sm:text-5xl md:text-[3.5rem]">
+            {t("title")}
           </h1>
-          <p className="mx-auto mt-7 max-w-xl text-balance text-base leading-7 text-muted-foreground md:text-lg">
+          <p className="mt-5 max-w-2xl text-balance text-base leading-7 text-muted-foreground md:text-lg">
             {t("description")}
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button asChild size="lg" className="rounded-md px-5 shadow-none active:translate-y-px">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Button asChild size="lg" className="rounded-lg px-5 shadow-none">
               <Link href="/auth">
                 {t("primaryAction")}
                 <ArrowRight className="size-4" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-md bg-background px-5 shadow-none active:translate-y-px">
-              <Link href="#features">{t("secondaryAction")}</Link>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="rounded-lg bg-background px-5 shadow-none"
+            >
+              <Link href="#install">{t("secondaryAction")}</Link>
             </Button>
           </div>
-          <p className="mt-5 inline-flex items-center gap-2 text-xs text-muted-foreground">
-            <Check className="size-3.5 text-[var(--brand-accent)]" />
-            {t("reassurance")}
-          </p>
         </div>
 
-        <div ref={productFrame} className="landing-product-frame">
-          <div className="landing-product-meta" aria-hidden="true">
-            <span className="landing-window-controls">
-              <span className="landing-window-control bg-[var(--landing-window-close)]" />
-              <span className="landing-window-control bg-[var(--landing-window-minimize)]" />
-              <span className="landing-window-control bg-[var(--landing-window-maximize)]" />
-            </span>
-          </div>
+        <div data-testid="landing-product-showcase" className="mt-12 md:mt-14">
+          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-lg)]">
+            <div className="relative aspect-[2560/1154] w-full overflow-hidden bg-secondary/20">
+              {!loadedStages[activeStage] ? <WorkspaceCaptureSkeleton /> : null}
 
-          <div className="landing-product-viewport">
-            {stages.map((stageItem, index) => (
-              <div
-                key={stageItem.id}
-                ref={(node) => { screenRefs.current[index] = node }}
-                className="landing-product-screen"
-                aria-hidden={index === 0 ? undefined : true}
-              >
-                <Image
-                  src={`/landing/product/${stageItem.id}-light.webp`}
-                  alt={t(`stages.${stageItem.id}.alt`)}
-                  width={2560}
-                  height={1154}
-                  priority={index === 0}
-                  className="h-full w-full object-cover object-top dark:hidden"
-                />
-                <Image
-                  src={`/landing/product/${stageItem.id}-dark.webp`}
-                  alt=""
-                  width={2560}
-                  height={1154}
-                  priority={index === 0}
-                  className="hidden h-full w-full object-cover object-top dark:block"
-                />
-              </div>
-            ))}
-          </div>
-
-          <div className="landing-product-caption">
-            <div className="relative min-h-24 md:min-h-20">
-              {stages.map((stageItem, index) => (
-                <div
-                  key={stageItem.id}
-                  ref={(node) => { copyRefs.current[index] = node }}
-                  className="landing-stage-copy"
-                >
-                  <p className="font-mono text-[0.65rem] text-[var(--brand-accent)]">
-                    {stageItem.number} / {t(`stages.${stageItem.id}.label`)}
-                  </p>
-                  <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground md:text-base">
-                    {t(`stages.${stageItem.id}.description`)}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <div className="hidden w-60 grid-cols-4 gap-2 md:grid" aria-hidden="true">
-              {stages.map((stageItem, index) => (
-                <span key={stageItem.id} className="h-0.5 overflow-hidden rounded-full bg-border">
-                  <span
-                    ref={(node) => { progressRefs.current[index] = node }}
-                    className="block h-full w-full bg-[var(--brand-accent)]"
-                  />
-                </span>
-              ))}
+              {LANDING_STAGES.map((stage) => {
+                const isActive = activeStage === stage
+                return (
+                  <div
+                    key={stage}
+                    role="tabpanel"
+                    id={`landing-panel-${stage}`}
+                    aria-labelledby={`landing-tab-${stage}`}
+                    aria-hidden={!isActive}
+                    className={cn(
+                      "absolute inset-0 transition-opacity duration-200",
+                      isActive ? "opacity-100" : "pointer-events-none opacity-0"
+                    )}
+                  >
+                    <Image
+                      src={`/landing/product/${stage}-light.webp`}
+                      alt={t(`stages.${stage}.alt`)}
+                      width={2560}
+                      height={1154}
+                      priority={stage === "agent" || stage === "dashboard"}
+                      onLoad={() => markLoaded(stage)}
+                      className="h-full w-full object-cover object-top dark:hidden"
+                    />
+                    <Image
+                      src={`/landing/product/${stage}-dark.webp`}
+                      alt=""
+                      width={2560}
+                      height={1154}
+                      priority={stage === "agent" || stage === "dashboard"}
+                      onLoad={() => markLoaded(stage)}
+                      className="hidden h-full w-full object-cover object-top dark:block"
+                    />
+                  </div>
+                )
+              })}
             </div>
           </div>
-        </div>
 
-      </div>
+          <div className="mt-6 flex flex-col items-center gap-3">
+            <div
+              role="tablist"
+              aria-label={t("stageListLabel")}
+              className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-border bg-secondary/60 p-1"
+            >
+              {LANDING_STAGES.map((stage, index) => {
+                const isActive = activeStage === stage
+                return (
+                  <button
+                    key={stage}
+                    type="button"
+                    role="tab"
+                    id={`landing-tab-${stage}`}
+                    aria-selected={isActive}
+                    aria-controls={`landing-panel-${stage}`}
+                    tabIndex={isActive ? 0 : -1}
+                    onClick={() => onSelectStage(stage)}
+                    onKeyDown={(event) => handleTabKeyDown(event, index)}
+                    className={cn(
+                      "whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-accent)] sm:px-4 sm:text-[13px]",
+                      isActive
+                        ? "bg-background text-foreground shadow-[var(--shadow-xs)]"
+                        : "text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    {t(`stages.${stage}.label`)}
+                  </button>
+                )
+              })}
+            </div>
 
-      <div className="landing-static-story px-5 pb-20 pt-12">
-        <div className="mx-auto max-w-5xl space-y-12">
-          {stages.map((stageItem) => (
-            <article key={stageItem.id} className="space-y-4">
-              <div className="overflow-hidden rounded-lg border border-border bg-card shadow-[var(--landing-shadow)]">
-                <Image
-                  src={`/landing/product/${stageItem.id}-light.webp`}
-                  alt={t(`stages.${stageItem.id}.alt`)}
-                  width={2560}
-                  height={1154}
-                  className="h-auto w-full dark:hidden"
-                />
-                <Image
-                  src={`/landing/product/${stageItem.id}-dark.webp`}
-                  alt=""
-                  width={2560}
-                  height={1154}
-                  className="hidden h-auto w-full dark:block"
-                />
-              </div>
-              <div className="grid gap-2 border-t border-border pt-4 sm:grid-cols-[7rem_1fr]">
-                <p className="font-mono text-xs text-[var(--brand-accent)]">
-                  {stageItem.number} / {t(`stages.${stageItem.id}.label`)}
-                </p>
-                <p className="text-sm leading-6 text-muted-foreground">
-                  {t(`stages.${stageItem.id}.description`)}
-                </p>
-              </div>
-            </article>
-          ))}
+            <p className="min-h-5 text-center text-xs text-muted-foreground sm:text-sm">
+              {t(`stages.${activeStage}.summary`)}
+            </p>
+          </div>
         </div>
       </div>
     </section>
