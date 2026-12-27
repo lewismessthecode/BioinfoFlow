@@ -52,13 +52,16 @@ function jsonRequest(body: unknown, method = "PATCH") {
 }
 
 function avatarUploadRequest() {
-  const formData = new FormData()
-  const file = new Blob(["webp"], { type: "image/webp" })
-  formData.set("file", file, "avatar.webp")
-  return new Request("http://localhost/api/profile/avatar", {
-    method: "POST",
-    body: formData,
-  })
+  const upload = {
+    type: "image/webp",
+    size: 4,
+    arrayBuffer: async () => new TextEncoder().encode("webp").buffer,
+  }
+  return {
+    formData: async () => ({
+      get: (name: string) => (name === "file" ? upload : null),
+    }),
+  } as unknown as Request
 }
 
 async function payload(response: Response) {
