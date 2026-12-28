@@ -13,7 +13,11 @@ export function HeroProductStory() {
 
   return (
     <section id="product" className="relative overflow-hidden">
-      <div className="mx-auto max-w-[1200px] px-5 pt-16 text-center md:px-8 md:pt-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(68%_46%_at_50%_64%,color-mix(in_srgb,var(--brand-accent)_20%,transparent),transparent_70%)]"
+      />
+      <div className="relative mx-auto max-w-[1200px] px-5 pt-16 text-center md:px-8 md:pt-24">
         <h1
           className={cn(
             "mx-auto text-4xl font-medium text-foreground sm:text-5xl md:text-[4.25rem]",
@@ -49,13 +53,7 @@ export function HeroProductStory() {
         data-testid="landing-product-showcase"
         className="relative mx-auto mt-14 max-w-[1280px] px-3 pb-20 sm:px-5 md:mt-20 md:px-8 md:pb-28"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-28 bottom-0 bg-[radial-gradient(56%_60%_at_50%_32%,color-mix(in_srgb,var(--brand-accent)_20%,transparent),transparent_74%)]"
-        />
-        <div className="relative">
-          <HeroSceneWindow />
-        </div>
+        <HeroSceneWindow />
       </div>
     </section>
   )
