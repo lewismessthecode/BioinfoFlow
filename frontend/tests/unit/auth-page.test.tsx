@@ -177,6 +177,9 @@ describe("AuthPage", () => {
     expect(
       screen.getByRole("link", { name: /continue as guest/i }),
     ).toBeInTheDocument()
+    expect(
+      screen.getByRole("link", { name: /continue with github/i }).className,
+    ).toContain("inline-flex")
   })
 
   it("returns an active demo visitor to landing when revisiting auth", async () => {
