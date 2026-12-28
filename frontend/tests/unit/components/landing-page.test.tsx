@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import type { AnchorHTMLAttributes, ReactNode } from "react"
 import { act, fireEvent, render, screen, within } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
 import { NextIntlClientProvider } from "next-intl"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
@@ -283,6 +284,18 @@ describe("DemoLandingPage", () => {
     ).toBeInTheDocument()
     expect(screen.getByTestId("demo-landing-page")).toHaveAttribute("data-landing-root")
     expect(screen.getByRole("main")).toHaveAttribute("id", "main-content")
+  })
+
+  it("keeps the page interactive when the language menu opens", async () => {
+    const user = userEvent.setup()
+    renderLandingPage()
+
+    await user.click(screen.getByRole("button", { name: "Select language" }))
+
+    expect(await screen.findByRole("menu", { name: "Select language" })).toBeInTheDocument()
+    expect(document.body.style.overflow).not.toBe("hidden")
+    expect(document.body.style.pointerEvents).not.toBe("none")
+    expect(screen.getByRole("button", { name: "Toggle theme" })).toBeEnabled()
   })
 
   it("links only to real sections or external pages", () => {
