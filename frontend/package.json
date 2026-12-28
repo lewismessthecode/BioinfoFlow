@@ -6,7 +6,6 @@
   "scripts": {
     "prebuild": "node scripts/ensure-better-sqlite3-node-abi.mjs",
     "build": "node scripts/with-root-env.mjs build",
-    "capture:landing-product": "bun scripts/capture-landing-product.mjs",
     "capture:landing-review": "bun scripts/capture-landing-review.mjs",
     "predev": "node scripts/ensure-better-sqlite3-node-abi.mjs",
     "dev": "node scripts/with-root-env.mjs dev",

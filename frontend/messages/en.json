@@ -1495,8 +1495,9 @@
   },
   "landing": {
     "nav": {
-      "product": "Product",
       "workflows": "Workflows",
+      "runs": "Runs",
+      "records": "Records",
       "install": "Install",
       "docs": "Docs",
       "signIn": "Sign in",
@@ -1511,60 +1512,90 @@
     },
     "story": {
       "title": "Bioinformatics in plain language.",
-      "description": "Describe the analysis goal. The Agent prepares Nextflow or WDL workflows and runs them on your own machine or SSH server.",
+      "description": "Describe the analysis, and the Agent prepares and runs Nextflow or WDL pipelines on your own machine or SSH server.",
       "primaryAction": "Open demo",
-      "secondaryAction": "Install locally",
-      "stageListLabel": "Product workspace views",
-      "stages": {
-        "dashboard": {
-          "label": "Dashboard",
-          "summary": "System readiness, Docker and GPU status, and recent runs.",
-          "alt": "Bioinfoflow dashboard showing system readiness, container status, and recent runs"
-        },
-        "agent": {
-          "label": "Agent",
-          "summary": "Turn plain-language goals into inspectable workflow plans.",
-          "alt": "Bioinfoflow agent workspace preparing a bioinformatics workflow plan"
-        },
-        "workflows": {
-          "label": "Workflows",
-          "summary": "Register nf-core, Nextflow, and WDL pipelines with versions.",
-          "alt": "Bioinfoflow workflow registry with nf-core, Nextflow, and WDL pipelines"
-        },
-        "runs": {
-          "label": "Runs",
-          "summary": "Track queues, DAG tasks, logs, outputs, and retries.",
-          "alt": "Bioinfoflow runs monitor showing execution status, logs, and outputs"
-        }
-      }
+      "secondaryAction": "Install locally"
     },
-    "capabilities": {
-      "title": "One control plane from prompt to output",
-      "description": "Projects, workflow versions, compute targets, and run logs stay connected inside one workspace.",
-      "describe": {
-        "title": "Agent workspace",
-        "description": "Inspect project files, resolve inputs, and draft a workflow run plan before execution.",
-        "surface": "Agent"
+    "heroScene": {
+      "label": "Bioinfoflow workspace preview",
+      "navLabel": "Workspace",
+      "nav": {
+        "agent": "Agent",
+        "workflows": "Workflows",
+        "runs": "Runs",
+        "files": "Files"
       },
-      "select": {
-        "title": "Workflow registry",
-        "description": "Use nf-core pipelines or register local Nextflow and WDL repositories with pinned versions.",
-        "surface": "Workflows"
+      "inputs": "Inputs",
+      "agentLabel": "Agent conversation",
+      "sessionTitle": "RNA-seq dry run",
+      "policy": "Confirm changes",
+      "replay": "Replay",
+      "prompt": "Run RNA-seq QC on the E. coli reads in deliveries/ and summarize the results.",
+      "checking": "Read-only checks",
+      "filesResult": "2 FASTQ files",
+      "approvalTitle": "Submit run",
+      "needsApproval": "Needs approval",
+      "approvalSummary": "Uses reads_r1, reads_r2, and reference with the demo-local profile.",
+      "approve": "Approve",
+      "approved": "Approved",
+      "submitted": "Submitted as {runId}",
+      "summary": "Finished in 6m 48s. 1,234,567 reads at mean Q32. Report saved to reports/summary.md.",
+      "runLabel": "Run {runId}",
+      "runStatus": {
+        "waiting": "Waiting",
+        "running": "Running",
+        "completed": "Completed"
       },
-      "execute": {
-        "title": "Local and SSH compute",
-        "description": "Run containers on your workstation or inspect remote servers over SSH without uploading data.",
-        "surface": "Install"
+      "taskState": {
+        "pending": "Pending",
+        "running": "Running"
       },
-      "recover": {
-        "title": "Durable run records",
-        "description": "Inspect task logs, DAG progress, retries, and resume checkpoints after any failure.",
-        "surface": "Runs"
+      "tasksLabel": "Tasks",
+      "log": "Log",
+      "outputs": "Outputs"
+    },
+    "features": {
+      "workflows": {
+        "lead": "Workflows are versioned and inspectable.",
+        "continuation": "Register Nextflow or WDL pipelines and check each task's container, inputs, and outputs before anything runs.",
+        "stagesLabel": "Workflow tasks",
+        "declaredInputs": "Declared inputs",
+        "tasks": {
+          "READS_STATS": "Read quality stats",
+          "REFERENCE_STATS": "Reference alignment",
+          "SUMMARY_REPORT": "Summary report"
+        },
+        "inspector": {
+          "container": "Container",
+          "inputs": "Inputs",
+          "outputs": "Outputs",
+          "lastRun": "Last run"
+        }
       },
-      "preserve": {
-        "title": "Readiness overview",
-        "description": "Check Docker, GPU availability, scheduler activity, and recent outputs from one screen.",
-        "surface": "Dashboard"
+      "runs": {
+        "lead": "Every run keeps its own log.",
+        "continuation": "Follow tasks as they execute, and select one to read only its log lines.",
+        "completedIn": "Completed in {duration}",
+        "tasks": "Tasks",
+        "log": "Run log",
+        "logAll": "All tasks",
+        "logFor": "{task} log",
+        "showAll": "Show all"
+      },
+      "records": {
+        "lead": "Outputs stay linked to how they were made.",
+        "continuation": "Each file records its run, workflow version, container image, inputs, and parameters.",
+        "outputs": "Outputs",
+        "preview": "Preview of {path}",
+        "provenance": "Provenance",
+        "ledger": {
+          "producedBy": "Produced by",
+          "run": "Run",
+          "workflow": "Workflow",
+          "image": "Image",
+          "inputs": "Inputs",
+          "parameters": "Parameters"
+        }
       }
     },
     "install": {
@@ -1591,7 +1622,8 @@
           "label": "Remote & GPU",
           "value": "Saved SSH profiles for remote hosts and optional NVIDIA GPU runtime for Parabricks WGS."
         }
-      }
+      },
+      "tabsLabel": "Install method"
     },
     "security": {
       "title": "Operational boundaries",
@@ -1601,8 +1633,8 @@
         "description": "Reads directly from local directories or mounted project paths without uploading datasets to a hosted cloud."
       },
       "approval": {
-        "title": "Explicit run approval",
-        "description": "The Agent presents the workflow, parameters, and target path before any run starts."
+        "title": "Approval policies",
+        "description": "By default, Confirm risks asks before risky or destructive commands. Switch to Confirm changes to approve every workspace write and run submission, including bif run submit."
       },
       "traceability": {
         "title": "Reproducible records",
@@ -1621,6 +1653,8 @@
       "links": {
         "product": "Product",
         "workflows": "Workflows",
+        "runs": "Runs",
+        "records": "Records",
         "install": "Install",
         "boundaries": "Boundaries",
         "docs": "Docs",

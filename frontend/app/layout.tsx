@@ -6,6 +6,7 @@ import { Agentation } from "agentation"
 import { NextIntlClientProvider } from "next-intl"
 import { getLocale, getMessages, getTranslations } from "next-intl/server"
 import { AppearanceProvider } from "@/lib/appearance/provider"
+import { isDemoDeployment } from "@/lib/deploy-mode"
 import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
 
@@ -104,7 +105,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {tA11y("skipToContent")}
         </a>
         <NextIntlClientProvider messages={messages}>
-          <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme={isDemoDeployment() ? "light" : "system"}
+            enableSystem
+            disableTransitionOnChange
+          >
             <AppearanceProvider>{children}</AppearanceProvider>
           </ThemeProvider>
         </NextIntlClientProvider>

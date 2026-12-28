@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useTransition } from "react"
+import { useState, useSyncExternalStore, useTransition } from "react"
 import Link from "next/link"
 import { Github, Globe, Menu, Moon, Sun, X } from "@/lib/icons"
 import { useTheme } from "next-themes"
@@ -19,17 +19,29 @@ import { cn } from "@/lib/utils"
 
 const GITHUB_URL = "https://github.com/lewismessthecode/BioinfoFlow"
 const DOCS_URL = "https://github.com/lewismessthecode/BioinfoFlow/blob/main/docs/README.md"
+const SCROLLED_OFFSET = 8
+
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener("scroll", onChange, { passive: true })
+  return () => window.removeEventListener("scroll", onChange)
+}
+
+function readIsScrolled() {
+  return window.scrollY > SCROLLED_OFFSET
+}
 
 export function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const isScrolled = useSyncExternalStore(subscribeToScroll, readIsScrolled, () => false)
   const { setTheme, resolvedTheme } = useTheme()
   const locale = useLocale()
   const [isPending, startTransition] = useTransition()
   const t = useTranslations("landing.nav")
 
   const navLinks = [
-    { label: t("product"), href: "#product", external: false },
-    { label: t("workflows"), href: "#capabilities", external: false },
+    { label: t("workflows"), href: "#workflows", external: false },
+    { label: t("runs"), href: "#runs", external: false },
+    { label: t("records"), href: "#records", external: false },
     { label: t("install"), href: "#install", external: false },
     { label: t("docs"), href: DOCS_URL, external: true },
   ]
@@ -47,26 +59,28 @@ export function Navigation() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between px-5 md:px-8">
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b bg-background/85 backdrop-blur-md transition-colors duration-200",
+        isScrolled || isMobileMenuOpen ? "border-border" : "border-transparent"
+      )}
+    >
+      <div className="mx-auto flex h-13 w-full max-w-[1200px] items-center justify-between px-5 md:px-8">
         <Link
           href="/"
           className="flex items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-accent)]"
         >
-          <Logo size={24} className="text-foreground" />
+          <Logo size={22} className="text-foreground" />
           <span className="text-sm font-semibold tracking-[-0.02em] text-foreground">
             Bioinfoflow
           </span>
         </Link>
 
-        <nav
-          aria-label="Primary"
-          className="hidden items-center gap-7 lg:flex"
-        >
+        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
           {navLinks.map((link) =>
             link.external ? (
               <a
-                key={link.label}
+                key={link.href}
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
@@ -76,7 +90,7 @@ export function Navigation() {
               </a>
             ) : (
               <Link
-                key={link.label}
+                key={link.href}
                 href={link.href}
                 className="text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-accent)]"
               >
@@ -143,11 +157,7 @@ export function Navigation() {
           >
             <Link href="/auth">{t("signIn")}</Link>
           </Button>
-          <Button
-            asChild
-            size="sm"
-            className="h-8 rounded-md px-3.5 text-[13px] shadow-none"
-          >
+          <Button asChild size="sm" className="h-8 rounded-md px-3.5 text-[13px] shadow-none">
             <Link href="/auth">{t("openDemo")}</Link>
           </Button>
         </div>
@@ -169,7 +179,7 @@ export function Navigation() {
             {navLinks.map((link) =>
               link.external ? (
                 <a
-                  key={link.label}
+                  key={link.href}
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
@@ -180,7 +190,7 @@ export function Navigation() {
                 </a>
               ) : (
                 <Link
-                  key={link.label}
+                  key={link.href}
                   href={link.href}
                   className="py-3 text-sm font-medium text-foreground"
                   onClick={() => setIsMobileMenuOpen(false)}

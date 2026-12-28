@@ -213,6 +213,41 @@
   --brand-accent-muted: #1c2a32;
 }
 
+.dark:has([data-landing-root]) {
+  --bg: #08090a !important;
+  --bg-elevated: #0f1011 !important;
+  --bg-surface: #141516 !important;
+  --bg-subtle: #191a1b !important;
+  --bg-hover: #212326 !important;
+  --bg-active: #2a2c30 !important;
+  --fg: #f7f8f8 !important;
+  --fg-secondary: #d0d6e0 !important;
+  --fg-muted: #8a8f98 !important;
+  --fg-subtle: #62666d !important;
+  --border: rgb(255 255 255 / 0.08) !important;
+  --border-subtle: rgb(255 255 255 / 0.05) !important;
+  --border-hover: rgb(255 255 255 / 0.14) !important;
+  --background: var(--bg) !important;
+  --foreground: var(--fg) !important;
+  --card: var(--bg-elevated) !important;
+  --card-foreground: var(--fg) !important;
+  --popover: var(--bg-surface) !important;
+  --popover-foreground: var(--fg) !important;
+  --primary: var(--fg) !important;
+  --primary-foreground: var(--bg) !important;
+  --secondary: var(--bg-surface) !important;
+  --secondary-foreground: var(--fg) !important;
+  --muted: var(--bg-surface) !important;
+  --muted-foreground: var(--fg-muted) !important;
+  --accent: var(--bg-hover) !important;
+  --accent-foreground: var(--fg) !important;
+  --divider: var(--border-subtle) !important;
+  --input: var(--border) !important;
+  --ring: var(--fg-secondary) !important;
+  --surface-elevated: var(--bg-elevated) !important;
+  --surface-subtle: var(--bg-subtle) !important;
+}
+
 @theme inline {
   --font-sans: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", "SF Mono", "IBM Plex Mono", Consolas, "Liberation Mono", monospace;

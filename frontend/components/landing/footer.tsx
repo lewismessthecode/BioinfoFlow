@@ -10,18 +10,20 @@ const DOCS_URL = "https://github.com/lewismessthecode/BioinfoFlow/blob/main/docs
 const DISCORD_URL = "https://discord.gg/bBZB8bFnHB"
 const LICENSE_URL = "https://github.com/lewismessthecode/BioinfoFlow/blob/main/LICENSE"
 
+const SECTION_LINKS = [
+  { key: "product", href: "#product" },
+  { key: "workflows", href: "#workflows" },
+  { key: "runs", href: "#runs" },
+  { key: "records", href: "#records" },
+  { key: "install", href: "#install" },
+  { key: "boundaries", href: "#security" },
+] as const
+
 export function Footer() {
   const t = useTranslations("landing.footer")
 
-  const internalLinks = [
-    { label: t("links.product"), href: "#product" },
-    { label: t("links.workflows"), href: "#capabilities" },
-    { label: t("links.install"), href: "#install" },
-    { label: t("links.boundaries"), href: "#security" },
-  ]
-
   return (
-    <footer className="border-t border-border bg-background">
+    <footer className="border-t border-border">
       <div className="mx-auto max-w-[1200px] px-5 py-10 md:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
@@ -35,13 +37,13 @@ export function Footer() {
           </div>
 
           <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            {internalLinks.map((link) => (
+            {SECTION_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className="text-xs text-muted-foreground transition-colors hover:text-foreground"
               >
-                {link.label}
+                {t(`links.${link.key}`)}
               </Link>
             ))}
             <a

@@ -21,10 +21,40 @@ vi.mock("@/lib/appearance/provider", () => ({
   AppearanceProvider: ({ children }: { children: React.ReactNode }) => children,
 }))
 vi.mock("@/components/theme-provider", () => ({
-  ThemeProvider: ({ children }: { children: React.ReactNode }) => children,
+  ThemeProvider: ({
+    children,
+    defaultTheme,
+  }: {
+    children: React.ReactNode
+    defaultTheme: string
+  }) => <div data-default-theme={defaultTheme}>{children}</div>,
 }))
 
 import RootLayout from "@/app/layout"
+
+describe("RootLayout theme default", () => {
+  afterEach(() => {
+    delete process.env.DEPLOY_MODE
+  })
+
+  it("follows the system theme in self-hosted deployments", async () => {
+    const html = renderToStaticMarkup(
+      await RootLayout({ children: <main>content</main> }),
+    )
+
+    expect(html).toContain('data-default-theme="system"')
+  })
+
+  it("starts demo deployments in light mode", async () => {
+    process.env.DEPLOY_MODE = "demo"
+
+    const html = renderToStaticMarkup(
+      await RootLayout({ children: <main>content</main> }),
+    )
+
+    expect(html).toContain('data-default-theme="light"')
+  })
+})
 
 describe("RootLayout analytics gate", () => {
   afterEach(() => {

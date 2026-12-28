@@ -1495,8 +1495,9 @@
   },
   "landing": {
     "nav": {
-      "product": "产品",
       "workflows": "工作流",
+      "runs": "运行记录",
+      "records": "产物记录",
       "install": "本地安装",
       "docs": "文档",
       "signIn": "登录",
@@ -1511,60 +1512,90 @@
     },
     "story": {
       "title": "用自然语言分析你的生物信息学流程",
-      "description": "描述分析目标，Agent 会准备 Nextflow 或 WDL 工作流与参数，在你自己的机器或 SSH 服务器上确认后运行。",
+      "description": "描述分析目标，Agent 会在你自己的机器或 SSH 服务器上准备并运行 Nextflow 或 WDL 流程。",
       "primaryAction": "在线体验",
-      "secondaryAction": "本地安装",
-      "stageListLabel": "产品界面视图",
-      "stages": {
-        "dashboard": {
-          "label": "仪表盘",
-          "summary": "查看系统就绪状态、Docker 与 GPU 以及近期运行。",
-          "alt": "Bioinfoflow 仪表盘，展示系统就绪状态、容器状态和近期运行"
-        },
-        "agent": {
-          "label": "Agent",
-          "summary": "把自然语言分析目标整理为可审查的执行方案。",
-          "alt": "Bioinfoflow Agent 工作区正在准备生物信息学工作流执行方案"
-        },
-        "workflows": {
-          "label": "工作流",
-          "summary": "接入 nf-core、Nextflow 与 WDL 流程并管理版本。",
-          "alt": "Bioinfoflow 工作流注册表，展示 nf-core、Nextflow 与 WDL 流程"
-        },
-        "runs": {
-          "label": "运行记录",
-          "summary": "追踪队列状态、DAG 任务、日志、产物与重试。",
-          "alt": "Bioinfoflow 运行监控页面，展示执行状态、日志与产物"
-        }
-      }
+      "secondaryAction": "本地安装"
     },
-    "capabilities": {
-      "title": "从分析需求到结果产物，收口在一个控制平面",
-      "description": "项目文件、工作流版本、计算环境与运行日志全部关联在同一个工作区中。",
-      "describe": {
-        "title": "Agent 工作区",
-        "description": "读取项目目录、整理输入文件，在运行前生成可检查的工作流执行方案。",
-        "surface": "Agent"
+    "heroScene": {
+      "label": "Bioinfoflow 工作区预览",
+      "navLabel": "工作区",
+      "nav": {
+        "agent": "Agent",
+        "workflows": "工作流",
+        "runs": "运行记录",
+        "files": "文件"
       },
-      "select": {
-        "title": "工作流注册表",
-        "description": "直接选用 nf-core 流程，或注册本地 Nextflow 与 WDL 仓库并锁定版本。",
-        "surface": "工作流"
+      "inputs": "输入文件",
+      "agentLabel": "Agent 对话",
+      "sessionTitle": "RNA-seq 试运行",
+      "policy": "更改确认",
+      "replay": "重新播放",
+      "prompt": "用 deliveries/ 里的大肠杆菌测序数据跑一遍 RNA-seq 质控，并总结结果。",
+      "checking": "只读检查",
+      "filesResult": "2 个 FASTQ 文件",
+      "approvalTitle": "提交运行",
+      "needsApproval": "需要确认",
+      "approvalSummary": "使用 reads_r1、reads_r2 和 reference，配置为 demo-local。",
+      "approve": "批准",
+      "approved": "已批准",
+      "submitted": "已提交为 {runId}",
+      "summary": "用时 6 分 48 秒完成。共 1,234,567 条 reads，平均质量 Q32。报告已保存到 reports/summary.md。",
+      "runLabel": "运行 {runId}",
+      "runStatus": {
+        "waiting": "等待中",
+        "running": "运行中",
+        "completed": "已完成"
       },
-      "execute": {
-        "title": "本地与 SSH 算力",
-        "description": "在本地工作站运行容器，或通过 SSH 接入远程服务器，无需先上传数据。",
-        "surface": "本地安装"
+      "taskState": {
+        "pending": "等待",
+        "running": "运行中"
       },
-      "recover": {
-        "title": "可恢复的运行记录",
-        "description": "完整保留任务日志、DAG 进度、重试与断点续跑记录，出错后可直接排查。",
-        "surface": "运行记录"
+      "tasksLabel": "任务",
+      "log": "日志",
+      "outputs": "输出文件"
+    },
+    "features": {
+      "workflows": {
+        "lead": "工作流有版本，可逐项检查。",
+        "continuation": "注册 Nextflow 或 WDL 流程，运行前即可查看每个任务的容器、输入与输出。",
+        "stagesLabel": "工作流任务",
+        "declaredInputs": "声明的输入",
+        "tasks": {
+          "READS_STATS": "测序质量统计",
+          "REFERENCE_STATS": "参考序列比对",
+          "SUMMARY_REPORT": "汇总报告"
+        },
+        "inspector": {
+          "container": "容器",
+          "inputs": "输入",
+          "outputs": "输出",
+          "lastRun": "上次耗时"
+        }
       },
-      "preserve": {
-        "title": "系统就绪总览",
-        "description": "在一处查看 Docker 状态、GPU 可用性、调度队列和最近的分析产物。",
-        "surface": "仪表盘"
+      "runs": {
+        "lead": "每次运行都保留独立日志。",
+        "continuation": "实时跟踪任务执行，选中任务即可只看它的日志。",
+        "completedIn": "已完成，用时 {duration}",
+        "tasks": "任务",
+        "log": "运行日志",
+        "logAll": "全部任务",
+        "logFor": "{task} 日志",
+        "showAll": "显示全部"
+      },
+      "records": {
+        "lead": "每个产物都能追溯来源。",
+        "continuation": "输出文件会关联对应的运行、工作流版本、容器镜像、输入与参数。",
+        "outputs": "输出文件",
+        "preview": "{path} 预览",
+        "provenance": "来源记录",
+        "ledger": {
+          "producedBy": "生成任务",
+          "run": "运行",
+          "workflow": "工作流",
+          "image": "镜像",
+          "inputs": "输入",
+          "parameters": "参数"
+        }
       }
     },
     "install": {
@@ -1591,7 +1622,8 @@
           "label": "远程与 GPU",
           "value": "支持保存 SSH 远程主机配置，并可选配 NVIDIA GPU 运行 Parabricks WGS。"
         }
-      }
+      },
+      "tabsLabel": "安装方式"
     },
     "security": {
       "title": "明确的运行边界",
@@ -1601,8 +1633,8 @@
         "description": "直接读取本地目录或已挂载项目路径，不必先将科研数据上传到第三方托管云。"
       },
       "approval": {
-        "title": "运行前显式确认",
-        "description": "Agent 会先展示工作流版本、参数和目标路径，经你确认后才会启动执行。"
+        "title": "可选的审批方式",
+        "description": "默认的「风险确认」会在执行有风险或破坏性的命令前征求确认；切换到「更改确认」后，每次写入工作区或提交运行（包括 bif run submit）都需要你明确批准。"
       },
       "traceability": {
         "title": "过程与结果可追溯",
@@ -1621,6 +1653,8 @@
       "links": {
         "product": "产品",
         "workflows": "工作流",
+        "runs": "运行记录",
+        "records": "产物记录",
         "install": "本地安装",
         "boundaries": "运行边界",
         "docs": "文档",
