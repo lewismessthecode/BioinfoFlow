@@ -1,11 +1,12 @@
+"use client"
+
 import { Inter } from "next/font/google"
 
-import { AnnouncementBar } from "@/components/landing/announcement-bar"
-import { CapabilityIndex } from "@/components/landing/capability-index"
-import { Footer } from "@/components/landing/footer"
+import { FeatureSections } from "@/components/landing/feature-sections"
 import { FinalCTA } from "@/components/landing/final-cta"
-import { HardwareSection } from "@/components/landing/hardware-section"
+import { Footer } from "@/components/landing/footer"
 import { HeroProductStory } from "@/components/landing/hero-product-story"
+import { InstallSection } from "@/components/landing/install-section"
 import { Navigation } from "@/components/landing/navigation"
 import { SecuritySection } from "@/components/landing/security-section"
 
@@ -16,18 +17,20 @@ const landingFont = Inter({
 
 export function DemoLandingPage() {
   return (
-    <main
+    <div
+      data-landing-root=""
       data-testid="demo-landing-page"
       className={`${landingFont.className} min-h-dvh bg-background text-foreground`}
     >
-      <AnnouncementBar />
       <Navigation />
-      <HeroProductStory />
-      <CapabilityIndex />
-      <HardwareSection />
-      <SecuritySection />
-      <FinalCTA />
+      <main id="main-content">
+        <HeroProductStory />
+        <FeatureSections />
+        <InstallSection />
+        <SecuritySection />
+        <FinalCTA />
+      </main>
       <Footer />
-    </main>
+    </div>
   )
 }

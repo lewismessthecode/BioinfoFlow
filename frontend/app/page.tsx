@@ -13,7 +13,7 @@ const productJsonLd = {
   operatingSystem: "Linux, macOS, Windows",
   description:
     "Bioinfoflow is a local-first agentic bioinformatics platform for turning biological intent into reproducible pipelines that run on your own data.",
-  softwareHelp: "https://github.com/lewisliu/bioinfoflow",
+  softwareHelp: "https://github.com/lewismessthecode/BioinfoFlow",
   offers: {
     "@type": "Offer",
     price: "0",

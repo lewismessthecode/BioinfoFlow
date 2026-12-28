@@ -75,7 +75,6 @@ export {
   LockKeyhole,
   Mail,
   Maximize2,
-  MemoryStick,
   Menu,
   MessageCircle,
   MessageSquare,
